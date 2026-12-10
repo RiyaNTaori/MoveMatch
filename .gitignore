@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Dataset and everything derived from it (AIST Dance DB videos may not be redistributed)
+data/
+excerpt.zip
+teachers/
+outputs/
+web/media/
+web/data/
+
+# Downloaded models and browser runtime (fetched by the scripts)
+models/
+*.pt
+web/models/
+web/vendor/
+
+# Original screen recordings (compressed copies are in docs/)
+Demo_*.mov
+
+# OS / editor
+.DS_Store

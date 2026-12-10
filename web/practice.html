@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoveMatch Practice</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%92%83%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="back" href="index.html">← All routines</a>
+    <span class="logo" id="clip-title">Loading…</span>
+    <span class="spacer"></span>
+    <span class="status" id="status">Starting…</span>
+  </header>
+
+  <main>
+    <section class="stage">
+      <div class="panel">
+        <div class="panel-title">Teacher <span class="hint" id="teacher-time">0:00</span></div>
+        <div class="media" id="teacher-media">
+          <video id="teacher" playsinline preload="auto"></video>
+          <canvas id="teacher-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">You <span class="hint" id="you-hint">mirrored, like a mirror</span></div>
+        <div class="media" id="student-media">
+          <video id="webcam" class="mirrored" playsinline muted></video>
+          <canvas id="student-canvas"></canvas>
+          <div class="banner" id="banner" hidden></div>
+          <div class="overlay" id="overlay">
+            <div class="big" id="overlay-big"></div>
+            <div class="msg" id="overlay-msg">Loading the pose model…</div>
+            <button class="primary" id="overlay-button" hidden>Start</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard">
+      <div class="score-card">
+        <div class="score-label">Pose match</div>
+        <div class="score-value" id="score">–</div>
+        <div class="score-bar"><div id="score-bar"></div></div>
+        <div class="score-sub">
+          <span id="score-average">Average: –</span>
+          <span id="lag"></span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control-row">
+          <button class="primary" id="start" disabled>Start</button>
+          <button id="pause" disabled>Pause</button>
+          <button id="restart" disabled>Restart</button>
+          <label>Speed
+            <select id="speed">
+              <option value="0.5">0.5×</option>
+              <option value="0.75">0.75×</option>
+              <option value="1" selected>1×</option>
+            </select>
+          </label>
+        </div>
+        <div class="control-row">
+          <label><input type="checkbox" id="mirror" checked> Copy like a mirror</label>
+          <label><input type="checkbox" id="teacher-skeleton" checked> Show teacher's skeleton</label>
+        </div>
+        <div class="legend">
+          <span class="good">Matches</span>
+          <span class="close">Close</span>
+          <span class="wrong">Wrong</span>
+          <span class="unknown">Not scored <em>(not visible or not playing)</em></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/practice.js"></script>
+</body>
+</html>

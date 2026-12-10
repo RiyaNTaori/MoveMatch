@@ -1,0 +1,8 @@
+ultralytics>=8.4
+mediapipe>=0.10.14
+opencv-python>=4.8
+numpy
+pandas
+tqdm
+imageio-ffmpeg
+certifi
